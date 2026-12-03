@@ -16,6 +16,3 @@ semantic_consensus_counts.npz records pairwise co-assignment counts over 15 part
 
 Before submission: resolve the audit count, confirm data redistribution permissions, verify Lens snapshot/retrieval metadata, and check author and reference information. This package is not evidence that these administrative checks have occurred.
 
-
-### Confirmed retrieval metadata
-The Lens.org export was retrieved in August 2025. The previous manuscript reference to August 2026 was a typographical error. The publication window remains 1 January 2023 to 17 August 2025; exact extraction day and database version/snapshot were not recorded. All numerical results and code are unchanged by this metadata correction. Raw Lens records are excluded from this new derived package.
