@@ -1,0 +1,103 @@
+{
+  "global": {
+    "statistic": 611.8083841092024,
+    "null_mean": 16.26967102484225,
+    "null_sd": 16.544371856287945,
+    "null_q025": 9.37333300985528,
+    "null_q975": 28.577338503545633,
+    "p": 0.00019998000199980003,
+    "BH_cells": 27,
+    "stratum_counts": [
+      7585
+    ]
+  },
+  "portfolio": {
+    "statistic": 234.54309789068245,
+    "null_mean": 12.989072440774702,
+    "null_sd": 5.7543964673843515,
+    "null_q025": 7.227160234617243,
+    "null_q975": 24.084513321557647,
+    "p": 9.999000099990002e-05,
+    "BH_cells": 27,
+    "stratum_counts": [
+      1226,
+      137,
+      1288,
+      142,
+      1235,
+      71,
+      1360,
+      140,
+      1955,
+      31
+    ]
+  },
+  "effect": {
+    "cramers_v": 0.11594560587838115,
+    "block_bootstrap_percentile_95": [
+      0.0541214902833771,
+      0.15710053457358314
+    ],
+    "blocks": 2029,
+    "replicates": 2000
+  },
+  "hhi": {
+    "observed": 199.06654945193054,
+    "equal_probability_null_expected": 5.061947684940557,
+    "null_mean": 5.062408280049647,
+    "null_q025": 4.996171925771566,
+    "null_q975": 5.131813931846129,
+    "p_upper": 9.999000099990002e-05,
+    "applicant_pool": 2633
+  },
+  "audit": {
+    "rows": 199,
+    "strict": {
+      "FP": 87,
+      "TP": 57,
+      "AMB": 55
+    },
+    "broad": {
+      "TP": 113,
+      "FP": 74,
+      "AMB": 12
+    },
+    "strict_wilson_95": [
+      0.22812997746804015,
+      0.3528235391641908
+    ],
+    "broad_wilson_95": [
+      0.49837048335010475,
+      0.6347383996020102
+    ],
+    "all_strict_positive_also_broad": true,
+    "resolved_id_changes": 2,
+    "note": "Initial target sample 200; author confirmed one duplicate, leaving 199 distinct records. Repeated publication identifiers reconciled by exact normalized title and applicant; no new manual judgments. Supersedes preliminary audit in run_r5.py output; run audit_reconcile.py afterward."
+  },
+  "parameters": {
+    "seed": 20261203,
+    "permutations": 10000,
+    "archive_sha256": "45717688ff6fc34fda1c3995ae005b8fc2b733837318c3b6d7b6261109c0c610",
+    "audit_sha256": "cd47c8cf68db4cf238a43671dac3df0411390f49b1482105df5e6b3cdc27f53d",
+    "numpy": "2.3.5",
+    "networkx": "3.6.1",
+    "cohort": 7604,
+    "included": 7585,
+    "semantic_columns": [
+      "community_0",
+      "community_1",
+      "community_2",
+      "community_3",
+      "community_4",
+      "community_5",
+      "community_7"
+    ],
+    "corrected_explicit_aliases": {
+      "IMTEL CORP": "INTEL CORP",
+      "INTEL CORPORARTION": "INTEL CORP",
+      "INTEL CORPORATION": "INTEL CORP"
+    },
+    "bootstrap": "2,000 applicant-disjoint block resamples; descriptive conditional sensitivity, not a population CI",
+    "portfolio_null": "permute complete term profiles within bins of maximum applicant family count (1, 2\u20135, 6\u201320, 21\u2013100, >=101) crossed with single vs multiple applicant; does not preserve exact within-applicant technology mix"
+  }
+}

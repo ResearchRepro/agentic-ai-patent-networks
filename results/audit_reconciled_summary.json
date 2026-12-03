@@ -1,0 +1,24 @@
+{
+  "rows": 199,
+  "strict": {
+    "FP": 87,
+    "TP": 57,
+    "AMB": 55
+  },
+  "broad": {
+    "TP": 113,
+    "FP": 74,
+    "AMB": 12
+  },
+  "strict_wilson_95": [
+    0.22812997746804015,
+    0.3528235391641908
+  ],
+  "broad_wilson_95": [
+    0.49837048335010475,
+    0.6347383996020102
+  ],
+  "all_strict_positive_also_broad": true,
+  "resolved_id_changes": 2,
+  "note": "Initial target sample 200; author confirmed one duplicate, leaving 199 distinct records. Repeated publication identifiers reconciled by exact normalized title and applicant; no new manual judgments."
+}

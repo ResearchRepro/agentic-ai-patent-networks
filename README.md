@@ -1,49 +1,21 @@
-# Agentic AI patent networks
+# MLWA R5 reproducibility supplement (working revision)
 
-Supporting data and independently reproducible network diagnostics for manuscript MLWA-D-26-00551.
+Inputs: the original GitHub_Update_Final.zip and precision_validation_sample_v2.csv supplied by the authors. Raw Lens records and the full audit text are deliberately not redistributed here. Confirm permissions before public deposit, including for derived identifiers and labels.
 
-## Completed data reconstruction
+Run in a Python environment with the pinned packages listed below. Commands (replace input paths as appropriate):
 
-The supplied keyword spreadsheet contains reciprocal representations of an undirected graph. Restricting it to the supplied seven-community membership list produces **5,957 nodes and 194,172 unique undirected edges**. Reciprocal weights are checked for equality and counted once. Literal keyword values such as `null` must be retained as strings when reading the input; default missing-value conversion silently changes the graph.
+python run_r5.py --archive GitHub_Update_Final.zip --audit precision_validation_sample_v2.csv --out results --B 10000
+python audit_reconcile.py --archive GitHub_Update_Final.zip --audit precision_validation_sample_v2.csv --out results
+python run_semantic.py --archive GitHub_Update_Final.zip --out results
+python extra_checks.py --archive GitHub_Update_Final.zip --out results
+python bootstrap_semantic.py --archive GitHub_Update_Final.zip --out results --B 10
 
-The organizational spreadsheet produces **864 nodes and 1,347 unique undirected edges**. Its **262 connected components** and independently optimized weighted modularity **0.972482**, with **265 communities**, reproduce the reported fragmented organization network. Independently computed community labels are not the historical Gephi label IDs. The eight selected historical groups contain **134 nodes (15.51% of the 864 connected nodes)** and **498 edges (36.97% of 1,347 edges)**. This is node/edge coverage, not patent-family coverage.
+The first script writes preliminary audit output (197 matching rows). The reconciliation script supersedes it using title/applicant matching for duplicate identifiers, retaining 199 original judgments. The released summary.json in this package has been updated with the definitive 199-row reconciliation. The author confirmed that one duplicate reduced the original target of 200 to 199 distinct audit records. No extra judgment was imputed. The audit ID reconciliation table is a derived table, not a new annotation.
 
-## Completed organizational validation
+semantic_consensus_counts.npz records pairwise co-assignment counts over 15 partitions; divide by 15 for agreement proportions. Check the array keys and term order from the file. The bootstrap fixes the retained vocabulary. The portfolio-stratified permutation holds complete term profiles intact within coarse size/multiplicity strata; it does not preserve exact within-applicant topic portfolios. Cramer's V is descriptive for the fractional matrix; the interval is a conditional block-bootstrap sensitivity interval. The equal-probability HHI null is a reference model, not an industrial concentration benchmark. Greedy modularity, not Leiden or Infomap, is the graph alternative implemented here.
 
-The largest connected component contains **41 nodes and 125 edges**, accounting for **4.745%** of connected applicant nodes. Its independently optimized weighted modularity is **0.575737**. Thus the historical claim of 159 nodes / 18.4% must be reconciled before submission.
+Before submission: resolve the audit count, confirm data redistribution permissions, verify Lens snapshot/retrieval metadata, and check author and reference information. This package is not evidence that these administrative checks have occurred.
 
-Both the complete organization graph and its largest component have been compared with **100 binary degree-preserving randomized graphs**. Each graph uses 20 accepted double-edge swaps per edge; five identical Louvain seeds are used for observed and randomized graphs. For the complete binary graph, observed Q is **0.969958**, versus null mean **0.623873**. For the largest-component binary graph, observed Q is **0.595136**, versus null mean **0.286304**. The finite Monte Carlo upper-tail probability is **1/101** in each comparison. The null preserves binary degrees and edge count; it does not preserve component structure or weighted strengths. These experiments support topology diagnostics, not semantic accuracy, entity matching accuracy, or superiority to other methods.
 
-## Keyword diagnostic reconciliation
-
-The supplied seven-community partition has weighted modularity **0.174525**, not 0.751. The reconstructed selected graph has **1 connected component**, average weighted degree **105.091153**, mean finite unweighted path length **2.477218**, and mean local clustering **0.712497**. The organization graph's average weighted degree is **3.8125**, and mean local clustering is **0.499413**. These values use one copy of each undirected edge, and the clustering mean includes degree-zero/one nodes as zero. Keep these documented definitions when updating the manuscript.
-
-## Directory contents
-
-- `00_input_snapshot`: the original Lens CSV. This is an input snapshot, not an asserted final 7,584-family manifest.
-- `01_raw` to `05_top15`: archived processing outputs, copied without modification.
-- `06_edges`: one row per undirected edge, with checked weights.
-- `07_communities`: final keyword memberships, selected historical organization memberships, and clearly identified independently reconstructed organizational memberships.
-- `08_query`: the query specification transcribed from manuscript Appendix A; it is not an API retrieval implementation.
-- `09_scripts`: diagnostic scripts and a prospective Colab notebook.
-- `10_validation`: actual completed diagnostics, null replicates, and an unlabelled prospective entity-pair review sample.
-- `11_manual_audit`: author-confirmed aggregates for the 200-record manual audit. The completed record-level ledger still needs to be supplied before it is claimed as deposited.
-
-## Reproduce completed diagnostics
-
-Install `09_scripts/requirements_analysis.txt`, then run:
-
-```sh
-python 09_scripts/org_network_audit.py --source 06_edges/org_edges.csv --out reproduced_org --replicates 100
-```
-
-The implementation is an independent two-phase weighted Louvain implementation at resolution 1.0, based on Blondel et al. (2008), https://arxiv.org/abs/0803.0476. Double-edge rewiring is described at https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.swap.double_edge_swap.html. Randomized graphs are diagnostic samples, not asserted uniform draws from every graph with the given degrees. Input hashes, parameter choices, and full replicate outputs are retained.
-
-## Remaining inputs and execution
-
-1. Exact retained-family manifest: `07_communities/retained_families.csv`, columns `family_id,row_index`, 7,584 unique families and representative source-row indices. The archive alone does not establish which records were excluded or consolidated. No alternative cohort has been substituted.
-2. Complete record-level manual relevance ledger matching the author-confirmed 200-case counts (strict 58/87/55; broad 114/74/12).
-3. Human labels for `10_validation/entity_audit/entity_pairs_to_review.csv`. Enter YES, NO, or UNCERTAIN and a reason. The sample uses raw applicant names, explicit normalized Levenshtein similarity, and two threshold strata. It is prospective and is not the historical normalization decision log.
-4. Original processing code / historical identity-decision log, if available. Reconstructed scripts are labelled as such rather than represented as the original pipeline.
-
-SBERT execution and fractional IPC/CPC tables require the exact retained-family manifest. The Colab notebook checks this prerequisite before analysis, records the model revision and token truncation, and exports its metrics and all class-table rows. No semantic-baseline results or entity-resolution precision have been reported as completed.
+### Confirmed retrieval metadata
+The Lens.org export was retrieved in August 2025. The previous manuscript reference to August 2026 was a typographical error. The publication window remains 1 January 2023 to 17 August 2025; exact extraction day and database version/snapshot were not recorded. All numerical results and code are unchanged by this metadata correction. Raw Lens records are excluded from this new derived package.

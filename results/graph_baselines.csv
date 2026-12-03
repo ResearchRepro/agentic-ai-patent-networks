@@ -1,0 +1,7 @@
+scope,method,groups,modularity
+whole,connected_components,262,0.9701381177187942
+whole,greedy_modularity,265,0.9725056124758641
+whole,louvain_seed_2,265,0.9725056124758641
+largest,connected_components,1,0.0
+largest,greedy_modularity,6,0.5722633744855967
+largest,louvain_seed_2,6,0.5736076817558299

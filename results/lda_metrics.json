@@ -1,0 +1,13 @@
+{
+  "n": 6757,
+  "n_topics": 7,
+  "seed": 0,
+  "features": 4915,
+  "NMI": 0.22602511180678794,
+  "ARI": 0.1725389107065441,
+  "AMI": 0.22483426099903664,
+  "perplexity_training": 987.0201721551794,
+  "sample_n": 2000,
+  "lexical_silhouette_embedding_cosine": 0.016371900215744972,
+  "lda_silhouette_embedding_cosine": 0.013279281556606293
+}
